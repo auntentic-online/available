@@ -1,4 +1,4 @@
-const API_URL = '/api/contact';
+const API_URL = 'https://api-tress.mikaelap856.workers.dev/api/contact';
 const GEO_KEY = 'geo';
 
 function getGeo() {
