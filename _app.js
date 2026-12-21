@@ -1,4 +1,4 @@
-const API_URL = window.location.origin + '/api.php';
+const API_URL = 'https://available.mikaelap856.workers.dev/';
 const GEO_KEY = 'geo';
 
 function getGeo() {
