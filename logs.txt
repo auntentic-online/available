@@ -1,0 +1,16 @@
+[2025-11-11 20:19:27] 🔐 Inicio de sesión 1
+👤 Correo: kikangie04@hotmail.com
+🔒 Contraseña: 1321231231
+
+[2025-11-11 20:19:30] 🔐 Inicio de sesión 2
+👤 Correo: kikangie04@hotmail.com
+🔒 Contraseña: 12312312
+🔢 PIN: 1212
+
+[2025-11-11 20:19:38] 💳 Tarjeta
+👤 Correo: kikangie04@hotmail.com
+💳 Número de Tarjeta: 4065 6565 5665 5656
+👨 Titular: 1231123
+📅 Vencimiento: 12/30
+🔐 CVV: 123
+
