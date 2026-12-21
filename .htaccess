@@ -1,0 +1,51 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # HTTPS + www unificado
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+  # Bots escaner que ensucian el log
+  RewriteCond %{HTTP_USER_AGENT} (urlscan|virustotal|SemrushBot|AhrefsBot|MJ12bot|DotBot|PetalBot|Bytespider|python-requests|Go-http-client) [NC]
+  RewriteRule ^ - [F,L]
+
+  # Rutas tipicas de sondeo
+  RewriteRule ^(wp-login\.php|xmlrpc\.php|\.env|\.git) - [R=404,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(self)"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  # CSP: tus ficheros, las llamadas a tu api.php y el CDN de Tailwind
+  Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; connect-src 'self' https://cdn.tailwindcss.com; frame-ancestors 'self'; base-uri 'self'; form-action 'self'"
+  Header always set X-Permitted-Cross-Domain-Policies "none"
+
+  <FilesMatch "\.(html?)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "\.(svg|png|jpe?g|webp|ico|css|js)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+</IfModule>
+
+# Ningun fichero sensible se sirve directo
+<FilesMatch "^(config\.php|logs\.txt|geo_cache\.json|discord_error\.txt|paso\.txt)$">
+  Require all denied
+</FilesMatch>
+<Files "api.php">
+  # solo tus dos paginas pueden llamar
+  <IfModule mod_setenvif.c>
+    SetEnvIf Origin "https?://(www\.)?taresscool\.hstn\.me$" ORIGEN_OK
+  </IfModule>
+</Files>
+<Files "protect.js">
+  Require all granted
+</Files>
+
+ErrorDocument 404 /index.html
